@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Product</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <h2>Edit Product</h2>
+
+    <form action="/products/update/<%= product.id %>" method="POST">
+
+
+    <label>Product Name</label><br>
+    <input
+      type="text"
+      name="name"
+      value="<%= product.name %>"
+      required
+    />
+    <br><br>
+
+    <label>Category</label><br>
+    <select name="category_id" required>
+      <% categories.forEach(cat => { %>
+        <option
+          value="<%= cat.id %>"
+          <%= cat.id === product.category_id ? 'selected' : '' %>
+        >
+          <%= cat.name %>
+        </option>
+      <% }) %>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Update</button>
+    <a href="/products">Cancel</a>
+
+  </form>
+
+</body>
+</html>

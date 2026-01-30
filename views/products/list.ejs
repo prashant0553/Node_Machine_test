@@ -1,0 +1,26 @@
+<h2>Product List</h2>
+<a href="/products/add">Add Product</a>
+
+<table border="1">
+  <tr>
+    <th>Product ID</th>
+    <th>Product Name</th>
+    <th>Category ID</th>
+    <th>Category Name</th>
+  </tr>
+
+  <% products.forEach(p => { %>
+    <tr>
+      <td><%= p.id %></td>
+      <td><%= p.name %></td>
+      <td><%= p.Category.id %></td>
+      <td><%= p.Category.name %></td>
+    </tr>
+  <% }) %>
+</table>
+
+<div>
+  <% for(let i = 1; i <= totalPages; i++) { %>
+    <a href="/products?page=<%= i %>"><%= i %></a>
+  <% } %>
+</div>

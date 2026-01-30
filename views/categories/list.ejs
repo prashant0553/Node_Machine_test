@@ -1,0 +1,19 @@
+<h2>Category List</h2>
+<a href="/categories/add">Add Category</a>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Action</th>
+  </tr>
+  <% categories.forEach(c => { %>
+    <tr>
+      <td><%= c.id %></td>
+      <td><%= c.name %></td>
+      <td>
+        <a href="/categories/delete/<%= c.id %>">Delete</a>
+      </td>
+    </tr>
+  <% }) %>
+</table>
